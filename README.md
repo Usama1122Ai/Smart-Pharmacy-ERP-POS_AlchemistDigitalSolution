@@ -96,12 +96,10 @@ Never use a Supabase service-role/secret key in the web app. `.env` files are ig
 
 ## Evaluator access and release links
 
-These values must be filled with verified release details before portal submission:
-
-- Public GitHub repository: **pending publication**
-- Live deployment: **pending deployment**
-- Admin test login: **create and verify in Supabase before release; do not publish a real personal account**
-- Cashier test login: **create and verify in Supabase before release; do not publish a real personal account**
+- Public GitHub repository: https://github.com/Usama1122Ai/Smart-Pharmacy-ERP-POS_AlchemistDigitalSolution
+- Live deployment: https://web-ashen-kappa-81.vercel.app
+- Current live demo access: the app is in **local demo mode** (`LOCAL DATA · THIS BROWSER`; Supabase is not connected). There is no email or password login on the deployed demo. Use the role selector in the app header to choose **Admin** or **Cashier**. This selector is for demonstration only and is not authentication.
+- Supabase evaluator logins: **not configured yet**. Apply the migration and seed, configure the Vercel Supabase environment variables, create dedicated test users, and verify their roles before publishing email/password credentials. Never publish a personal account or service-role key.
 
 ## Sample supplier invoice
 
@@ -110,6 +108,6 @@ Use the fictional [sample supplier invoice](docs/samples/sample-supplier-invoice
 ## Current scope and limitations
 
 - Working local demo modules include catalog, inventory movements, suppliers, purchase orders and receiving, POS with FEFO allocation, customer and supplier returns, alerts, reports, and settings.
-- Supabase Auth and profile-role lookup are integrated; operational records remain local demo data.
+- Supabase Auth and profile-role lookup are implemented in the code, but the current Vercel deployment has no Supabase environment variables and therefore runs in local demo mode; operational records remain local demo data.
 - Invoice extraction uses the server-side Gemini endpoint and requires an authenticated Supabase administrator or pharmacist plus a configured Gemini API key. Never accept extracted values into stock without human review.
 - This is a phase-one evaluator demo, not a production pharmacy system. Role controls, auditability, synchronized transaction-safe inventory, and production data protection need further work before operational use.
