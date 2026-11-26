@@ -1,0 +1,4 @@
+import type {PharmacyState} from "../services/pharmacyService";
+const money=(n:number)=>"Rs "+Math.round(n).toLocaleString("en-PK");
+export default function SalesTrend({state}:{state:PharmacyState}){const days=Array.from({length:7},(_,index)=>{const d=new Date();d.setDate(d.getDate()-(6-index));const key=d.toISOString().slice(0,10);return{key,label:d.toLocaleDateString("en-GB",{weekday:"short"}),amount:state.sales.filter(s=>s.createdAt.slice(0,10)===key).reduce((n,s)=>n+s.total,0)}}),max=Math.max(1,...days.map(d=>d.amount));return <section className="pw-panel pw-trend-panel"><div className="pw-panel-head"><div><h2>Sales trend</h2><p>Recorded revenue in the last seven days</p></div><b>{money(days.reduce((n,d)=>n+d.amount,0))}</b></div><div className="pw-trend">{days.map(d=><div key={d.key}><span title={money(d.amount)} style={{height:Math.max(3,(d.amount/max)*100)+"%"}}/><small>{d.label}</small></div>)}</div></section>}
+
